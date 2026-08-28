@@ -1,0 +1,85 @@
+# Screw Detective
+
+Reference images만 제공되고 장면별 bounding box와 class label이 없는 8종 산업용 나사를 탐지·분류·카운팅한 3인 팀 프로젝트입니다. 정답 데이터를 기다리는 대신 reference 객체를 정제해 synthetic data와 pseudo label을 만들고, 최종적으로 팀 RF-DETR 모델까지 연결했습니다.
+
+## Problem
+
+실제 장면에는 겹침, 회전, 크기 변화, 배경 차이와 유사한 washer/head 형상이 존재합니다. 그러나 학습 시작점은 클래스별 reference image뿐이어서, 먼저 탐지·분류 가능한 학습 신호 자체를 설계해야 했습니다.
+
+## Data
+
+- 8개 나사 클래스의 reference images
+- 장면 label 없이 제공된 field images
+- 정제한 객체로 생성한 Copy-Paste synthetic images
+- 대회 원본 이미지, pseudo labels, checkpoints, submissions는 공개하지 않음
+
+## Approach
+
+```text
+Reference images
+→ object cleanup and alignment
+→ Copy-Paste synthetic data
+→ YOLO object extraction
+→ DINOv2 embedding and clustering
+→ cluster-level pseudo labeling
+→ team final RF-DETR
+```
+
+![End-to-end pipeline](assets/pipeline_overview.png)
+
+Reference 객체는 OpenCV와 SAM 기반 마스크로 배경을 제거하고 중심·방향을 정렬했습니다.
+
+![Object refinement](assets/sam_refinement.png)
+
+Field image에서 추출한 객체는 DINOv2 embedding 공간에서 군집화한 뒤 reference 정보와 결합해 pseudo label을 구성했습니다.
+
+![DINOv2 clustering](assets/tsne_clusters.png)
+
+정제한 reference·field 객체에 회전, 겹침, 밝기, blur, noise를 적용해 최종 synthetic scenes를 생성했습니다.
+
+![Final synthetic image](assets/synthetic_example.png)
+
+## My Contribution
+
+- Reference image 전처리와 객체 정렬
+- DINOv2 기반 pseudo-labeling
+- 클래스별 오류와 데이터 품질 분석
+- 실험 코드 구조화
+
+RF-DETR 학습, 앙상블과 최종 제출은 **팀 최종 파이프라인 및 팀 성과**이며 개인 단독 기여로 주장하지 않습니다.
+
+## Key Findings / Results
+
+| Evaluation stage | Metric | Result |
+|---|---|---:|
+| Baseline YOLOv11n | Public LB NCS | **0.4984** |
+| Team final RF-DETR | Public LB NCS | **0.7890** |
+
+두 값은 최종 보고서에서 확인한 동일 대회 Public Leaderboard 지표입니다. Synthetic validation mAP 값은 실행 로그에서 최종 근거가 확정되지 않아 대표 성과에서 제외했습니다.
+
+## Error Analysis
+
+- Class 6 표본 희소성 때문에 분류와 카운팅이 불안정했습니다.
+- Upright 또는 일부만 보이는 객체의 누락이 반복됐습니다.
+- 유사한 washer/head 형상, 특히 classes 5–8 사이에서 혼동이 발생했습니다.
+- Synthetic-to-field domain shift가 커서 field instance와 photo augmentation이 중요했습니다.
+- Public leaderboard 성능은 독립 held-out 일반화 성능과 같지 않습니다.
+
+## Limitations
+
+- 소규모·불균형 field sample 때문에 클래스별 성능 해석에 한계가 있습니다.
+- 대회 데이터와 팀 공동 학습 코드는 공개하지 않아 end-to-end 재현 저장소는 아닙니다.
+- 이미지 재배포 조건 때문에 원본 및 오류 사례 이미지는 포함하지 않았습니다.
+
+## Repository Structure
+
+```text
+assets/                  selected pipeline and experiment figures
+results/                 metric provenance and exclusion notes
+README.md
+requirements.txt         reference environment only
+```
+
+## How to Run
+
+공개본은 문제 해결 과정과 검증 근거를 보여주는 포트폴리오 패키지입니다. 대회 데이터와 소유권이 확인되지 않은 팀 코드는 제외했으므로 전체 학습·제출 파이프라인을 그대로 실행할 수는 없습니다.
