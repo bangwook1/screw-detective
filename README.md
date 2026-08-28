@@ -41,12 +41,13 @@ Field image에서 추출한 객체는 DINOv2 embedding 공간에서 군집화한
 
 ## My Contribution
 
-- Reference image 전처리와 객체 정렬
-- DINOv2 기반 pseudo-labeling
-- 클래스별 오류와 데이터 품질 분석
-- 실험 코드 구조화
+- 라벨 부족 문제에 synthetic-data 접근을 제안하고 reference 객체 분리 작업을 보조
+- SAM 기반 전처리와 DINOv2 embedding·clustering을 이용한 pseudo-labeling 수행
+- DINOv2 학습용 Copy-Paste synthetic pipeline 1개를 직접 구현하고 bounding box 자동 생성 코드 작성
+- YOLO 학습·평가와 class 6 희소성, upright 누락, washer 혼동 등 오류 분석 수행
+- 본인 담당 전처리·합성·학습·평가 코드 작성
 
-RF-DETR 학습, 앙상블과 최종 제출은 **팀 최종 파이프라인 및 팀 성과**이며 개인 단독 기여로 주장하지 않습니다.
+Reference 객체 분리의 기본 방법은 팀원이 주도했습니다. RF-DETR 학습·평가, 최종 제출, 학회 포스터 제작과 발표도 팀원 담당이며 **팀 최종 성과를 개인 단독 기여로 주장하지 않습니다.**
 
 ## Key Findings / Results
 
