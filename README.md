@@ -83,7 +83,7 @@ Field image에서 추출한 객체는 DINOv2 embedding 공간에서 군집화한
 - 대회 데이터와 팀 공동 학습 코드는 공개하지 않아 end-to-end 재현 저장소는 아닙니다.
 - 이미지 재배포 조건 때문에 원본 및 오류 사례 이미지는 포함하지 않았습니다.
 
-## Public Repository Scope
+## Repository Structure
 
 ```text
 assets/          selected pipeline and experiment figures
@@ -93,3 +93,7 @@ requirements.txt reference environment only
 ```
 
 대회 데이터와 소유권이 확인되지 않은 팀 코드는 제외했습니다. 현재 공개본은 **라벨 부족 문제를 어떻게 학습 가능한 문제로 바꿨는지와 본인 기여를 보여주는 포트폴리오**입니다.
+
+## Code / Reproduction
+
+현재 공개본에는 실행 코드를 포함하지 않습니다. 당시 notebook의 파일 단위 작성자를 확정할 근거가 부족했고 RF-DETR 학습·최종 제출은 팀원 기여이므로, 공동 소유권이 불명확한 코드를 본인 구현물로 공개하지 않았습니다. **Selected portfolio evidence only**이며 데이터 재배포 조건상 end-to-end 재현도 제공하지 않습니다.
